@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leonardo Salazar Vargas</title>
+<meta name="description" content="Leonardo Salazar Vargas, Software Engineer and AI Engineering. Web and mobile apps with React, Vue.js, Flutter and React Native, Python and LLM APIs.">
+<meta property="og:title" content="Leonardo Salazar Vargas | Software Engineer">
+<meta property="og:description" content="Web and mobile apps, Python and LLM APIs. Projects: Trade4Ca$h, Pacific Games.">
+<meta property="og:image" content="img/portfolio.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: split hero (identity + pipeline of how I work), project frames, timeline with date column */
+:root {
+  --bg: #f5f7fb; --card: #fff; --fg: #131a2e; --muted: #54607a; --line: #d9dfec;
+  --accent: #2f4bd8; --on: #fff; --soft: #e6eafc;
+  --disp: 'Space Grotesk', system-ui, sans-serif;
+  --body: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1322; --card: #161d31; --fg: #e9edf8; --muted: #a3aec8; --line: #2a3350;
+    --accent: #8fa2ff; --on: #0e1322; --soft: #222c52; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1322; --card: #161d31; --fg: #e9edf8; --muted: #a3aec8; --line: #2a3350;
+  --accent: #8fa2ff; --on: #0e1322; --soft: #222c52; color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body) }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.wrap {
+  max-width: 1040px; margin: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10 }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); border-bottom: 1px solid var(--line); z-index: 9 }
+nav .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; width: 100% }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500 }
+nav a:hover, nav a[aria-current] { color: var(--accent) }
+nav .logo { font: 700 1rem var(--disp); color: var(--fg); flex: none }
+.links { display: flex; gap: 18px; margin-left: auto; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding-block: 4px }
+.links::-webkit-scrollbar { display: none }
+.links a { position: relative }
+.links a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); border-radius: 2px }
+.theme { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; padding: 0 }
+.theme:hover { border-color: var(--accent); color: var(--accent) }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.theme .sun, [data-mode="dark"] .theme .moon { display: none }
+[data-mode="dark"] .theme .sun { display: block }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+h1, h2, h3 { font-family: var(--disp); line-height: 1.15; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); letter-spacing: -.02em }
+h2 { font-size: 1.9rem; margin-bottom: 24px }
+h3 { font-size: 1.15rem }
+section { padding-block: 56px; border-bottom: 1px solid var(--line); scroll-margin-top: 56px }
+.hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center }
+.hero > * { min-width: 0 }
+.title { color: var(--accent); font: 500 1.25rem var(--disp); margin: 12px 0 }
+.lead { color: var(--muted); max-width: 60ch; font-size: 1.05rem }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 28px; max-width: 560px }
+.facts > div { border-left: 2px solid var(--accent); padding-left: 12px; min-width: 0 }
+.facts dt { font: 700 1.1rem var(--disp) }
+.facts dd { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted) }
+.btn {
+  display: inline-block; padding: 11px 20px; border: 1px solid var(--accent); border-radius: 6px;
+  text-decoration: none; font: 600 14px var(--body); color: var(--accent); background: transparent; cursor: pointer;
+}
+.btn.p { background: var(--accent); color: var(--on) }
+.row { display: flex; gap: 12px; flex-wrap: wrap }
+.flow { list-style: none; margin: 0; padding: 0 }
+.flow li { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 28px; top: 100%; height: 22px; border-left: 2px solid var(--accent) }
+.flow b { display: block; font-family: var(--disp) }
+.flow span { font-size: 13px; color: var(--muted) }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+.two > * { min-width: 0 }
+.projects { display: grid; gap: 28px }
+.pj { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.pj > * { min-width: 0 }
+.pj:nth-child(even) .shot { order: 2 }
+.shot { position: relative; margin: 0; background: var(--soft); display: flex; align-items: center; justify-content: center; padding: 24px }
+.shot.dark { background: #3a2650 }
+.shot img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 10px 30px rgb(10 15 40 / .18) }
+.shot .inset { position: absolute; width: 46%; right: 14px; bottom: 14px; border: 3px solid var(--card) }
+.pj .txt { padding: 28px }
+.badge { display: inline-block; background: var(--soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; margin: 0 0 12px }
+.pj h3 { font-size: 1.5rem }
+.pj .txt > p:not(.badge) { margin: 8px 0 0; color: var(--muted) }
+.points { margin: 14px 0 0; padding-left: 18px; font-size: 15px }
+.points li { margin-bottom: 4px }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 16px 0 0; padding: 0 }
+.stack li { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px }
+.job { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding-block: 24px; border-top: 1px solid var(--line) }
+.job > * { min-width: 0 }
+.when { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+.role { margin: 4px 0 0; font-weight: 600; color: var(--accent) }
+.proj { margin: 4px 0; color: var(--muted) }
+.job ul { padding-left: 18px; margin: 8px 0; max-width: 68ch }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px }
+.sk { display: grid; grid-template-columns: 220px 1fr; gap: 12px 24px; margin-bottom: 18px }
+.sk > * { min-width: 0 }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0 }
+.chips li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font-size: 14px }
+.chips li.key { border-color: var(--accent); color: var(--accent); font-weight: 600 }
+.edu { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px }
+.edu > * { min-width: 0 }
+.degrees { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line) }
+.degrees li { position: relative; padding-bottom: 24px }
+.degrees li:last-child { padding-bottom: 0 }
+.degrees li::before { content: ""; position: absolute; left: -29px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg) }
+.note { margin: 2px 0 0; font-size: 14px; color: var(--muted) }
+.side { display: grid; gap: 16px; align-content: start }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px }
+.box h3 { margin-bottom: 10px }
+.ticks { list-style: none; margin: 0; padding: 0 }
+.ticks li { padding-left: 22px; position: relative; margin-bottom: 6px }
+.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700 }
+.langs { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px }
+.langs dt { font-weight: 600 }
+.langs dd { margin: 0; color: var(--muted); font-size: 14px }
+.contact { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px }
+.contact a { overflow-wrap: anywhere; font: 500 1.2rem var(--disp); color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px }
+.contact a:hover { color: var(--accent); text-decoration-color: currentColor }
+#contact .lead { margin: -8px 0 24px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+footer { padding-block: 24px; color: var(--muted); font-size: 13px }
+@media (max-width: 760px) {
+  .hero, .two, .job, .sk, .edu, .pj { grid-template-columns: 1fr }
+  .pj:nth-child(even) .shot { order: 0 }
+  .shot { padding: 16px }
+  .pj .txt { padding: 20px }
+  .job { gap: 6px }
+  nav .wrap { gap: 12px }
+  .links { gap: 14px; margin-left: 0; flex: 1; mask-image: linear-gradient(90deg, #000 85%, transparent) }
+  .links a { font-size: 13px }
+}
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; gap: 10px }
+  .facts > div { display: flex; align-items: baseline; gap: 10px }
+  .facts dt { flex: none; min-width: 7.5em }
+}
+@media (max-width: 420px) {
+  .links { mask-image: none }
+  .links .wide-only { display: none }
+  .contact { flex-wrap: nowrap; justify-content: space-between }
+  .contact a { font-size: 1.05rem }
+  .contact .btn { padding: 8px 12px; flex: none }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Back to top">LSV</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education" class="wide-only">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button type="button" class="theme" id="theme" aria-label="Switch to dark theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+<section class="hero">
+  <div>
+    <h1>Leonardo Salazar Vargas</h1>
+    <p class="title">Software Engineer | AI Engineering</p>
+    <p class="lead">I build web and mobile apps with React, Vue.js, Flutter and React Native, and connect them to Python services and LLM APIs. Five years as a business analyst taught me to turn business needs into clear specs, and specs into working software.</p>
+    <dl class="facts">
+      <div><dt>5+ years</dt><dd>analysis in fintech, banking and iGaming</dd></div>
+      <div><dt>Web + mobile</dt><dd>full-stack demo projects below</dd></div>
+      <div><dt>4 languages</dt><dd>Spanish, English, Russian, Italian</dd></div>
+    </dl>
+    <div class="row">
+      <a class="btn p" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+  </div>
+  <ol class="flow" aria-label="How I work">
+    <li><b>Analyze</b><span>Requirements, user stories, BPMN, UML</span></li>
+    <li><b>Design</b><span>Figma prototypes validated with clients</span></li>
+    <li><b>Build</b><span>React, Vue.js, Flutter, React Native, Python</span></li>
+    <li><b>Integrate and test</b><span>REST APIs, Docker, unit and integration tests</span></li>
+  </ol>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="pj">
+      <figure class="shot">
+        <img src="img/trade4cash-site.jpg" width="1400" height="875" loading="lazy"
+             alt="Trade4Ca$h home page: dark indigo hero reading 'Global markets, closer to Latin America' next to a market watch panel">
+        <img class="inset" src="img/trade4cash-portal.jpg" width="1400" height="875" loading="lazy"
+             alt="Trade4Ca$h client portal overview with balance, accounts, pending requests and verification status">
+      </figure>
+      <div class="txt">
+        <p class="badge">Web platform · Fintech · Demo</p>
+        <h3>Trade4Ca$h</h3>
+        <p>Broker website and client portal for Latin America. Visitors open a demo account, request verification and simulated funding, and raise support tickets. An admin back office approves requests and answers tickets. The public site is in English and Spanish.</p>
+        <ul class="points">
+          <li>Session auth with hashed passwords, security headers and rate limiting</li>
+          <li>Automated API, page and security-header tests</li>
+        </ul>
+        <ul class="stack" aria-label="Stack"><li>Node.js</li><li>SQLite</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>node:test</li></ul>
+      </div>
+    </article>
+
+    <article class="pj">
+      <figure class="shot dark">
+        <img src="img/pacific-games.jpg" width="1400" height="740" loading="lazy"
+             alt="Four Pacific Games app screens: home with promos and fixtures, live match with odds, bet slip, and settled bets">
+      </figure>
+      <div class="txt">
+        <p class="badge">Mobile app · iGaming · Demo</p>
+        <h3>Pacific Games</h3>
+        <p>Full-stack sportsbook app with virtual coins. Live and upcoming football and basketball, a live match tracker, a bet slip for singles and combos, a coin wallet and bet history.</p>
+        <ul class="points">
+          <li>Server-side pricing: football odds from a Poisson model, markets suspend after goals</li>
+          <li>Coin ledger in database transactions; one set of rules shared by API and app</li>
+        </ul>
+        <ul class="stack" aria-label="Stack"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul>
+      </div>
+    </article>
+
+    <article class="pj">
+      <figure class="shot">
+        <img src="img/portfolio.jpg" width="1400" height="875" loading="lazy"
+             alt="This portfolio's home page on desktop">
+      </figure>
+      <div class="txt">
+        <p class="badge">Website · You are here</p>
+        <h3>This portfolio</h3>
+        <p>A single page written in plain HTML, CSS and JavaScript, with no framework. It adapts from phone to desktop and has light and dark themes.</p>
+        <ul class="points">
+          <li>Automated browser checks on mobile and desktop before every release</li>
+          <li>Accessible: semantic markup, keyboard focus styles, reduced-motion support</li>
+        </ul>
+        <ul class="stack" aria-label="Stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Playwright</li><li>Claude Code</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <article class="job">
+    <p class="when">September 2026 - Present</p>
+    <div>
+      <h3>CodeStarted</h3>
+      <p class="role">Software Engineer | AI Engineering - Contractor</p>
+      <p class="proj">Web and mobile application development.</p>
+      <ul>
+        <li>Work with LLM APIs, applying prompt engineering and using Claude Code.</li>
+        <li>Develop Python applications that integrate with REST APIs, and run them in Docker.</li>
+        <li>Take ownership of development tasks.</li>
+        <li>Develop interactive, responsive landing page interfaces using React, Vue.js, JavaScript, CSS and HTML.</li>
+      </ul>
+      <details>
+        <summary>Show 7 more</summary>
+        <ul>
+          <li>Develop mobile applications using Flutter and React Native.</li>
+          <li>Integrate frontend applications with backend services through APIs, ensuring effective communication with databases and external systems.</li>
+          <li>Implement e-commerce features, including purchase flows, payment method integration and product management.</li>
+          <li>Build forms, login systems and user authentication processes.</li>
+          <li>Create CRUD (Create, Read, Update, Delete) operations for efficient data management in web applications.</li>
+          <li>Perform functional, performance and security testing through unit and integration tests.</li>
+          <li>Ensure code quality through Git version control and regular code reviews.</li>
+        </ul>
+      </details>
+    </div>
+  </article>
+  <article class="job">
+    <p class="when">June 2025 - August 2026</p>
+    <div>
+      <h3>Altenar</h3>
+      <p class="role">Business Systems Analyst</p>
+      <p class="proj">Development and external integrations in mobile applications in the iGaming sphere.</p>
+      <ul>
+        <li>Worked with content metrics.</li>
+        <li>Built and validated analytical models using Python and AI solutions.</li>
+        <li>Described integrations between systems, including APIs (JSON) and related services.</li>
+        <li>Converted business requirements into functional specifications and user stories; analyzed edge cases, contradictions and constraints.</li>
+        <li>Linked business, design, architects, developers and testers, supporting delivery from analysis through release and follow-up.</li>
+      </ul>
+    </div>
+  </article>
+  <article class="job">
+    <p class="when">March 2022 - May 2025</p>
+    <div>
+      <h3>Globant</h3>
+      <p class="role">Senior Business Analyst</p>
+      <p class="proj">Development and maintenance of a banking platform focused on cards and payments.</p>
+      <ul>
+        <li>Led process improvement initiatives and discovery sessions, enhancing efficiency and customer experience and reducing bottlenecks by 15%.</li>
+        <li>Modeled processes (BPMN, UML) and wrote business and technical documentation (BRD, SRS, Use Cases, User Stories).</li>
+        <li>Ran stakeholder workshops, managed the backlog (Jira, Azure DevOps) and facilitated Scrum ceremonies as Scrum Master.</li>
+        <li>Validated Figma prototypes with clients, gathered data requirements with Power BI and handled ITSM (Salesforce, ServiceNow).</li>
+      </ul>
+    </div>
+  </article>
+  <article class="job">
+    <p class="when">February 2021 - February 2022</p>
+    <div>
+      <h3>B2Broker</h3>
+      <p class="role">Technical Business Analyst</p>
+      <p class="proj">Improvement and maintenance of FinTech IT solutions, including payment wallets and CRM systems.</p>
+      <ul>
+        <li>Supported clients in adopting payment and CRM solutions using SQL and Python, driving up customer satisfaction.</li>
+        <li>Identified and resolved IT product issues, leading to a 20% reduction in client downtime; monitored cloud services with Zabbix and Grafana.</li>
+        <li>Used advanced API integration (Postman) and white-label solutions to expand customer offerings and generate upsells.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="sk">
+    <h3>AI and Data</h3>
+    <ul class="chips"><li class="key">Python</li><li class="key">LLM APIs</li><li class="key">Claude Code</li><li>Prompt Engineering</li><li>Gemini</li><li>SQL / MySQL</li><li>Power BI</li></ul>
+  </div>
+  <div class="sk">
+    <h3>Web and Mobile</h3>
+    <ul class="chips"><li class="key">React</li><li class="key">Vue.js</li><li class="key">Flutter</li><li>React Native</li><li>JavaScript</li><li>HTML and CSS</li></ul>
+  </div>
+  <div class="sk">
+    <h3>Backend and Integrations</h3>
+    <ul class="chips"><li class="key">REST APIs</li><li class="key">Docker</li><li>Payment integrations</li><li>Authentication</li><li>Postman</li><li>Unit and integration tests</li><li>Git</li></ul>
+  </div>
+  <div class="sk">
+    <h3>Analysis and Design</h3>
+    <ul class="chips"><li class="key">Requirements and specs</li><li>User Stories</li><li>BRD / SRS</li><li>BPMN / UML</li><li>Figma</li></ul>
+  </div>
+  <div class="sk">
+    <h3>Delivery and Tools</h3>
+    <ul class="chips"><li class="key">Scrum Master</li><li>Jira</li><li>Azure DevOps</li><li>Confluence</li><li>Grafana / Zabbix</li><li>Salesforce</li><li>ServiceNow</li></ul>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="edu">
+    <ol class="degrees">
+      <li>
+        <h3>Master's in Programming and Data Science with AI</h3>
+        <p class="proj">DEV.F</p>
+      </li>
+      <li>
+        <h3>Master's in Computer Science and Engineering</h3>
+        <p class="proj">National University of Science and Technology "MISIS", College of IT &amp; Automated Control Systems</p>
+        <p class="note">Program: Innovative Software Systems: Design, Develop &amp; Applications</p>
+      </li>
+      <li>
+        <h3>Bachelor's in Manufacturing and Systems Engineering</h3>
+        <p class="proj">National University of San Marcos (UNMSM), Faculty of Industrial and Systems Engineering</p>
+      </li>
+    </ol>
+    <div class="side">
+      <div class="box">
+        <h3>Certifications</h3>
+        <ul class="ticks"><li>Professional Scrum Master</li><li>Google AI Professional</li><li>IELTS, Advanced English</li></ul>
+      </div>
+      <div class="box">
+        <h3>Languages</h3>
+        <dl class="langs">
+          <div><dt>Spanish</dt><dd>Native</dd></div>
+          <div><dt>English</dt><dd>Advanced</dd></div>
+          <div><dt>Russian</dt><dd>Fluent</dd></div>
+          <div><dt>Italian</dt><dd>Basic</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="lead">Open to software engineering and AI engineering roles. Email is the best way to reach me.</p>
+  <div class="contact"><a id="em" href="mailto:leosalazarv18@gmail.com">leosalazarv18@gmail.com</a><button type="button" class="btn" data-c="em">Copy email</button></div>  <p class="sr" role="status" aria-live="polite" id="copy-status"></p>
+</section>
+<footer>© 2026 Leonardo Salazar Vargas</footer>
+</main>
+
+<script>
+// Theme toggle: follows the system until the visitor picks one; the choice is remembered when storage allows.
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  var media = matchMedia('(prefers-color-scheme: dark)');
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  // Reflect the effective theme (set by us, by the page host, or by the system) on the button.
+  function sync() {
+    var t = root.getAttribute('data-theme');
+    var dark = t === 'dark' || (t !== 'light' && media.matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  function apply(mode, remember) {
+    root.setAttribute('data-theme', mode);
+    if (remember) try { localStorage.setItem('theme', mode); } catch (e) {}
+    sync();
+  }
+  if (saved === 'light' || saved === 'dark') apply(saved); else sync();
+  media.addEventListener('change', sync);
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark', true);
+  });
+})();
+
+// Highlight the nav link of the section in view.
+(function () {
+  var links = {};
+  document.querySelectorAll('.links a').forEach(function (a) { links[a.hash.slice(1)] = a; });
+  var current;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (current) current.removeAttribute('aria-current');
+      current = links[e.target.id];
+      if (current) {
+        current.setAttribute('aria-current', 'true');
+        current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+})();
+
+// Copy buttons: copy the linked text; if the clipboard is blocked, select it so the user can copy by hand.
+(function () {
+  var status = document.getElementById('copy-status');
+  var copyKey = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘C' : 'Ctrl+C';
+  document.querySelectorAll('[data-c]').forEach(function (b) {
+    var label = b.textContent, timer;
+    function say(buttonText, message) {
+      b.textContent = buttonText;
+      status.textContent = message;
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.textContent = label }, 2500);
+    }
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.c);
+      var text = el.textContent.trim();
+      function selectFallback() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        say('Press ' + copyKey, 'Text selected. Press ' + copyKey + ' to copy.');
+      }
+      if (!navigator.clipboard) return selectFallback();
+      navigator.clipboard.writeText(text).then(function () { say('Copied ✓', 'Copied ' + text); }, selectFallback);
+    });
+  });
+})();
+</script>
+</body>
+</html>
