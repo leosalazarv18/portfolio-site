@@ -6,7 +6,7 @@
 <title>Leonardo Salazar Vargas</title>
 <meta name="description" content="Leonardo Salazar Vargas, Software Engineer and AI Engineering. Web and mobile apps with React, Vue.js, Flutter and React Native, Python and LLM APIs.">
 <meta property="og:title" content="Leonardo Salazar Vargas | Software Engineer">
-<meta property="og:description" content="Web and mobile apps, Python and LLM APIs. Projects: Trade4Ca$h, Pacific Games.">
+<meta property="og:description" content="Web and mobile apps, Python and LLM APIs. Projects: Trade4Ca$h, Pacific Games, FocusBoard.">
 <meta property="og:image" content="img/portfolio.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +129,7 @@ section { padding-block: clamp(64px, 9vw, 112px); scroll-margin-top: 60px }
 .pj-links { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px }
 .pj-links a { color: var(--spread-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1.5px }
 .pj-links a:hover { color: var(--accent) }
+.pj-links + .pj-links { margin-top: 10px }
 .pj .txt .pj-note { margin-top: 10px; font-size: 13.5px; color: var(--spread-muted); max-width: 30ch }
 
 /* Experience */
@@ -318,6 +319,29 @@ footer a:hover { color: var(--ink) }
               <li>Coin ledger in database transactions; one set of rules shared by API and app</li>
             </ul>
             <ul class="stack" aria-label="Stack"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pj">
+        <figure class="shot">
+          <img class="main" src="img/focusboard.jpg" width="1400" height="820" loading="lazy"
+               alt="The FocusBoard task manager twice, side by side and identical: the plain JavaScript version on the left, the React version on the right">
+        </figure>
+        <div class="txt">
+          <div>
+            <h3>FocusBoard</h3>
+            <p class="meta">Student project · JavaScript vs React</p>
+            <ul class="pj-links"><li><a href="https://leosalazarv18.github.io/focusboard/" target="_blank" rel="noopener">JavaScript demo<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://leosalazarv18.github.io/Focusboard---React/" target="_blank" rel="noopener">React demo<span class="sr"> (opens in a new tab)</span></a></li></ul>
+            <ul class="pj-links"><li><a href="https://github.com/leosalazarv18/focusboard" target="_blank" rel="noopener">JavaScript code<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://github.com/leosalazarv18/Focusboard---React" target="_blank" rel="noopener">React code<span class="sr"> (opens in a new tab)</span></a></li></ul>
+          </div>
+          <div>
+            <p>The same task manager built twice, to compare working with plain JavaScript against working with React. Both versions have the same features: tasks with priorities, filters and search, a progress bar, a dark theme and saving in the browser.</p>
+            <ul class="points">
+              <li>JavaScript: one state object and a render function that redraws the list from it, with DOM templates and event delegation. No build step and about 9 KB of code.</li>
+              <li>React: five components and a custom useLocalStorage hook, with state lifted into one parent. Shorter, clearer pieces, but it needs a Vite build and ships React itself (about 48 KB compressed).</li>
+            </ul>
+            <ul class="stack" aria-label="Stack"><li>JavaScript</li><li>React</li><li>Vite</li><li>HTML</li><li>CSS</li><li>localStorage</li></ul>
           </div>
         </div>
       </article>
