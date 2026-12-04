@@ -126,6 +126,10 @@ section { padding-block: clamp(64px, 9vw, 112px); scroll-margin-top: 60px }
 .stack { list-style: none; margin: 20px 0 0; padding: 18px 0 0; border-top: 1px solid var(--spread-rule); display: flex; flex-wrap: wrap; font-size: 14px; color: var(--spread-muted) }
 .stack::before { content: "Built with"; color: var(--spread-ink); margin-right: 12px }
 .stack li:not(:last-child)::after { content: ","; margin-right: 6px }
+.pj-links { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px }
+.pj-links a { color: var(--spread-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1.5px }
+.pj-links a:hover { color: var(--accent) }
+.pj .txt .pj-note { margin-top: 10px; font-size: 13.5px; color: var(--spread-muted); max-width: 30ch }
 
 /* Experience */
 .job { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding-block: 36px; border-top: 1px solid var(--rule) }
@@ -281,6 +285,8 @@ footer a:hover { color: var(--ink) }
           <div>
             <h3>Trade4Ca$h</h3>
             <p class="meta">Web platform · Fintech · Demo</p>
+            <ul class="pj-links"><li><a href="https://trade4cash-4oqx.onrender.com/" target="_blank" rel="noopener">Live demo<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://github.com/leosalazarv18/trade4cash-portal" target="_blank" rel="noopener">Code<span class="sr"> (opens in a new tab)</span></a></li></ul>
+            <p class="pj-note">Free hosting: the first visit can take up to a minute while the demo wakes up.</p>
           </div>
           <div>
             <p>Broker website and client portal for Latin America. Visitors open a demo account, request verification and simulated funding, and raise support tickets. An admin back office approves requests and answers tickets. The public site is in English and Spanish.</p>
@@ -302,6 +308,8 @@ footer a:hover { color: var(--ink) }
           <div>
             <h3>Pacific Games</h3>
             <p class="meta">Mobile app · iGaming · Demo</p>
+            <ul class="pj-links"><li><a href="https://pacific-games.onrender.com/" target="_blank" rel="noopener">Live demo<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://github.com/leosalazarv18/pacific-games" target="_blank" rel="noopener">Code<span class="sr"> (opens in a new tab)</span></a></li></ul>
+            <p class="pj-note">Free hosting: the first visit can take up to a minute while the demo wakes up.</p>
           </div>
           <div>
             <p>Full-stack sportsbook app with virtual coins. Live and upcoming football and basketball, a live match tracker, a bet slip for singles and combos, a coin wallet and bet history.</p>
@@ -323,6 +331,7 @@ footer a:hover { color: var(--ink) }
           <div>
             <h3>This portfolio</h3>
             <p class="meta">Website · You are here</p>
+            <ul class="pj-links"><li><a href="https://github.com/leosalazarv18/portfolio-site" target="_blank" rel="noopener">Code<span class="sr"> (opens in a new tab)</span></a></li></ul>
           </div>
           <div>
             <p>A single page written in plain HTML, CSS and JavaScript, with no framework. It adapts from phone to desktop and has light and dark themes.</p>
