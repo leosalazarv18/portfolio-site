@@ -530,7 +530,11 @@ footer a:hover { color: var(--ink) }
       current = links[e.target.id];
       if (current) {
         current.setAttribute('aria-current', 'true');
-        current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        // Scroll only the menu strip sideways; scrollIntoView would also move the page and fight the user's scroll.
+        var bar = current.parentElement;
+        var left = current.offsetLeft - bar.offsetLeft, right = left + current.offsetWidth;
+        if (left < bar.scrollLeft) bar.scrollLeft = left - 8;
+        else if (right > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = right - bar.clientWidth + 8;
       }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
