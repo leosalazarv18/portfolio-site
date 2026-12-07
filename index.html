@@ -6,7 +6,7 @@
 <title>Leonardo Salazar Vargas</title>
 <meta name="description" content="Leonardo Salazar Vargas, Software Engineer and AI Engineering. Web and mobile apps with React, Vue.js, Flutter and React Native, Python and LLM APIs.">
 <meta property="og:title" content="Leonardo Salazar Vargas | Software Engineer">
-<meta property="og:description" content="Web and mobile apps, Python and LLM APIs. Projects: Trade4Ca$h, Pacific Games, FocusBoard.">
+<meta property="og:description" content="Web and mobile apps, Python and LLM APIs. Projects: ShortsForge, Trade4Ca$h, Pacific Games, FocusBoard.">
 <meta property="og:image" content="img/portfolio.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -273,6 +273,31 @@ footer a:hover { color: var(--ink) }
   <div class="wrap">
     <div class="head"><p class="kicker">Selected work</p><h2>Projects</h2></div>
     <div class="projects">
+      <article class="pj">
+        <figure class="shot">
+          <img class="main" src="img/shortsforge.jpg" width="1400" height="820" loading="lazy"
+               alt="ShortsForge run dashboard listing four runs with scores, costs and approval rate, next to a frame of a generated vertical Short with the caption 'pumpkin on your'">
+        </figure>
+        <div class="txt">
+          <div>
+            <h3>ShortsForge</h3>
+            <p class="meta">AI pipeline · LLM agents · Python</p>
+            <ul class="pj-links"><li><a href="media/shortsforge-demo.mp4" target="_blank" rel="noopener">Demo Short<span class="sr"> (36-second video, opens in a new tab)</span></a></li><li><a href="https://github.com/leosalazarv18/shortsforge" target="_blank" rel="noopener">Code<span class="sr"> (opens in a new tab)</span></a></li></ul>
+          </div>
+          <div>
+            <p>One command turns a topic into a finished 1080x1920 YouTube Short in under two minutes, for less than one cent of LLM cost. A writer agent drafts the script, a reviewer agent scores it and asks for rewrites, and only approved scripts go on to voice, captions, stock footage and video.</p>
+            <ul class="points">
+              <li>Claude structured output validated by Pydantic; invalid drafts are retried with the exact validation error</li>
+              <li>A reviewer agent scores 1 to 10, and the pass rule lives in code: weak or doubtful scripts stop before any media work</li>
+              <li>Captions take their words from the script and their timing from Whisper, so they never show invented words</li>
+              <li>Stock clips ranked by tag relevance, with a generated fallback, behind a swappable source interface</li>
+              <li>Every run logged to SQLite with score, tokens, cost and errors, on a FastAPI dashboard; 151 offline tests</li>
+            </ul>
+            <ul class="stack" aria-label="Stack"><li>Python</li><li>Claude API</li><li>Pydantic</li><li>faster-whisper</li><li>edge-tts</li><li>ffmpeg</li><li>SQLite</li><li>FastAPI</li><li>pytest</li></ul>
+          </div>
+        </div>
+      </article>
+
       <article class="pj">
         <figure class="shot">
           <img class="main" src="img/trade4cash-site.jpg" width="1400" height="875" loading="lazy"
